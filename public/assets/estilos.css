@@ -1,0 +1,55 @@
+.gradient-custom-2 {
+/* fallback for old browsers */
+background: #fccb90;
+
+/* Chrome 10-25, Safari 5.1-6 */
+background: -webkit-linear-gradient(to right, #ee7724, #d8363a, #dd3675, #b44593);
+
+/* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
+background-color: black;
+}
+
+@media (min-width: 768px) {
+.gradient-form {
+height: 100vh !important;
+}
+}
+@media (min-width: 769px) {
+.gradient-custom-2 {
+border-top-right-radius: .3rem;
+border-bottom-right-radius: .3rem;
+}
+}
+.btn-black-hover {
+  background-color: black;
+  color: white;
+  border: 1px solid black;
+  transition: all 0.3s ease;
+}
+
+.btn-black-hover:hover {
+  background-color: #e67e22;
+  color: black;
+}
+.btn-primary {
+  background-color: #e67e22; /* Naranja */
+  border: none;
+}
+.btn-primary:hover {
+  background-color: #d35400; /* Naranja más oscuro */
+}
+
+.btn-outline-danger{
+    background-color: #e67e22; /* Naranja */
+  border: none;
+  color: white;
+}
+.btn-outline-danger:hover{
+    background-color: #d35400; /* Naranja */
+  border: none;
+}
+.col-lg-6{
+  background-color: black;
+  color: #E39B20;
+}
+
