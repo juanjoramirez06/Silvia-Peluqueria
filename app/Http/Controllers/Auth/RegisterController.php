@@ -61,12 +61,33 @@ class RegisterController extends Controller
      * @param  array  $data
      * @return \App\Models\User
      */
-    protected function create(array $data)
-    {
-        return User::create([
-            'name' => $data['name'],
-            'email' => $data['email'],
-            'password' => Hash::make($data['password']),
+   protected function create(array $data)
+{
+    $user = User::create([
+        'name' => $data['name'],
+        'email' => $data['email'],
+        'password' => bcrypt($data['password']),
+    ]);
+
+    // Si hay una cita guardada en sesión, se crea al instante
+    if (session()->has('cita_temp')) {
+        $cita = session('cita_temp');
+
+        \App\Models\Reserva::create([
+            'nombre' => $user->name,
+            'email' => $user->email,
+            'telefono' => $cita['telefono'],
+            'servicio' => $cita['servicio'],
+            'fecha' => $cita['fecha'],
+            'hora' => $cita['hora'],
+            'admin_id' => $cita['admin'],
+            'estado' => 'pendiente',
         ]);
+
+        session()->forget('cita_temp'); // 🔹 Limpiamos la sesión
     }
+
+    return $user;
+}
+
 }

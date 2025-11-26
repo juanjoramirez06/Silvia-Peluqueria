@@ -12,6 +12,16 @@ class Authenticate extends Middleware
      */
     protected function redirectTo(Request $request): ?string
     {
-        return $request->expectsJson() ? null : route('login');
+        if (! $request->expectsJson()) {
+            // Si la ruta usa el guard 'cliente', redirigir al login del cliente
+            if ($request->routeIs('agendar.*') || $request->is('cliente/*')) {
+                return route('cliente.login');
+            }
+
+            // Por defecto, redirigir al login de usuarios (admin)
+            return route('login');
+        }
+
+        return null;
     }
 }
